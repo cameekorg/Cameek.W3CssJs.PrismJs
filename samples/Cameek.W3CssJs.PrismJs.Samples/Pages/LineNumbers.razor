@@ -1,0 +1,28 @@
+@page "/line-numbers"
+
+<PageTitle>Line numbers · PrismJS samples</PageTitle>
+<h1>Line numbers</h1>
+<p>Number a code excerpt with Prism’s line-numbers plugin. Set the first line to match its position in a longer file.</p>
+<div class="settings">
+    <label class="check"><input disabled="@(!RendererInfo.IsInteractive)" type="checkbox" @bind="numbered" /> Show line numbers</label>
+    <div class="control"><label for="first-line">First line</label>
+        <select id="first-line" @bind="firstLine" disabled="@(!RendererInfo.IsInteractive || !numbered)">
+            <option value="1">1</option><option value="12">12</option><option value="40">40</option>
+        </select>
+    </div>
+</div>
+<prism-preview language="csharp" source="@Snippet" theme="default"
+               numbers="@(numbered ? "on" : "off")" first-line="@firstLine"></prism-preview>
+
+@code {
+    private bool numbered = true;
+    private int firstLine = 1;
+    private const string Snippet = """
+        public record Book(string Title, int Pages);
+
+        public static int TotalPages(IEnumerable<Book> books)
+        {
+            return books.Sum(book => book.Pages);
+        }
+        """;
+}

@@ -16,6 +16,7 @@
         <Description>Static Razor Class Library with PrismJS 1.30.0 assets for syntax highlighting in Blazor WebAssembly and Blazor Server apps.</Description>
         <PackageTags>blazor;prismjs;syntax-highlighting;razor-class-library;webassets</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
         <RepositoryUrl>https://github.com/cameekorg/Cameek.W3CssJs.PrismJs</RepositoryUrl>
         <PackageProjectUrl>https://github.com/cameekorg/Cameek.W3CssJs.PrismJs</PackageProjectUrl>
         <IncludeSymbols>true</IncludeSymbols>
@@ -24,6 +25,9 @@
 
 
     <ItemGroup>
+        <Content Remove="global.json" />
+        <None Update="README.md" Pack="true" PackagePath="/" />
+        <None Include="../LICENSE" Pack="true" PackagePath="/" />
         <SupportedPlatform Include="browser"/>
     </ItemGroup>
 

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Cameek.W3CssJs.PrismJs/Cameek.W3CssJs.PrismJs.csproj" />
+  <Folder Name="/samples/">
+    <Project Path="samples/Cameek.W3CssJs.PrismJs.Samples/Cameek.W3CssJs.PrismJs.Samples.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.PrismJs.Samples.WebAssembly/Cameek.W3CssJs.PrismJs.Samples.WebAssembly.csproj" />
+    <Project Path="samples/Cameek.W3CssJs.PrismJs.Samples.WebServer/Cameek.W3CssJs.PrismJs.Samples.WebServer.csproj" />
+  </Folder>
+</Solution>

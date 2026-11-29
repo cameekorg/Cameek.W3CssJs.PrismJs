@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+<a class="skip" href="#example">Skip to example</a>
+<header><div class="bar"><a href="./" class="brand">PrismJS samples</a><span>@HostingModel</span></div></header>
+<div class="shell">
+    <nav aria-label="Examples">
+        <NavLink href="" Match="NavLinkMatch.All">Language lab</NavLink>
+        <NavLink href="themes">Theme gallery</NavLink>
+        <NavLink href="line-numbers">Line numbers</NavLink>
+    </nav>
+    <main id="example" tabindex="-1">@Body</main>
+</div>
+
+@code {
+    [CascadingParameter(Name = "HostingModel")] public string HostingModel { get; set; } = "";
+}

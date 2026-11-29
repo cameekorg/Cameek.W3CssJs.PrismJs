@@ -1,0 +1,41 @@
+@page "/themes"
+
+<PageTitle>Theme gallery · PrismJS samples</PageTitle>
+<h1>Theme gallery</h1>
+<p>Compare two of the eight packaged Prism stylesheets using the same JavaScript snippet.</p>
+<div class="columns">
+    <section><h2>Reference</h2>
+        <p>Default Prism theme</p>
+        <prism-preview language="javascript" source="@Snippet" theme="default"></prism-preview>
+    </section>
+    <section><h2>Comparison</h2>
+        <div class="control"><label for="theme">Theme</label>
+            <select disabled="@(!RendererInfo.IsInteractive)" id="theme" @bind="theme">
+                @foreach (var (value, label) in ThemesList)
+                {
+                    <option value="@value">@label</option>
+                }
+            </select>
+        </div>
+        <prism-preview language="javascript" source="@Snippet" theme="@theme"></prism-preview>
+    </section>
+</div>
+
+@code {
+    private string theme = "tomorrow";
+    private static readonly (string Value, string Label)[] ThemesList =
+    [
+        ("default", "Default"), ("coy", "Coy"), ("dark", "Dark"), ("funky", "Funky"),
+        ("okaidia", "Okaidia"), ("solarizedlight", "Solarized Light"),
+        ("tomorrow", "Tomorrow Night"), ("twilight", "Twilight")
+    ];
+    private const string Snippet = """
+        // Build a reading list
+        function catalog(title, pages = 120) {
+            return { title, pages, available: true };
+        }
+
+        const next = catalog("The Sea", 192);
+        console.log(next.title);
+        """;
+}

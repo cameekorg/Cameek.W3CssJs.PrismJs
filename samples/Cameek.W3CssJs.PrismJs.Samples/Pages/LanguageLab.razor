@@ -1,0 +1,38 @@
+@page "/"
+
+<PageTitle>Language lab · PrismJS samples</PageTitle>
+<h1>Language lab</h1>
+<p>Choose a language and edit its snippet. The preview uses the grammar bundled with the library.</p>
+<div class="control">
+    <label for="language">Language</label>
+    <select disabled="@(!RendererInfo.IsInteractive)" id="language" @bind="language" @bind:after="ResetSnippet">
+        <option value="javascript">JavaScript</option>
+        <option value="csharp">C#</option>
+        <option value="json">JSON</option>
+    </select>
+</div>
+<div class="columns">
+    <section><h2><label for="source">Source</label></h2>
+        <textarea disabled="@(!RendererInfo.IsInteractive)" id="source" rows="10" spellcheck="false" @bind="source" @bind:event="oninput"></textarea>
+    </section>
+    <section><h2>Highlighted code</h2>
+        <prism-preview language="@language" source="@source" theme="okaidia"></prism-preview>
+    </section>
+</div>
+
+@code {
+    private const string JavaScript = """
+        const books = ["North", "Meridian", "South"];
+        const shortlist = books.filter(title => title.length > 5);
+        console.log(shortlist);
+        """;
+    private string language = "javascript";
+    private string source = JavaScript;
+
+    private void ResetSnippet() => source = language switch
+    {
+        "csharp" => "var books = new[] { \"North\", \"Meridian\", \"South\" };\nvar shortlist = books.Where(title => title.Length > 5);\nConsole.WriteLine(string.Join(\", \", shortlist));",
+        "json" => "{\n  \"shelf\": \"Travel\",\n  \"titles\": [\"North\", \"Meridian\", \"South\"]\n}",
+        _ => JavaScript
+    };
+}

@@ -1,0 +1,24 @@
+@using Cameek.W3CssJs.PrismJs.Samples
+@using Microsoft.AspNetCore.Components.Web
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <link href="_content/Cameek.W3CssJs.PrismJs.Samples/samples.css" rel="stylesheet" />
+    <ImportMap />
+    <HeadOutlet @rendermode="InteractiveServer" />
+</head>
+<body>
+    <SampleRoutes HostingModel="Blazor Server" @rendermode="InteractiveServer" />
+    <script data-manual src="_content/Cameek.W3CssJs.PrismJs/js/prism.min.js"></script>
+    <script src="_content/Cameek.W3CssJs.PrismJs/js/prism-csharp.min.js"></script>
+    <script src="_content/Cameek.W3CssJs.PrismJs/js/prism-json.min.js"></script>
+    <script src="_content/Cameek.W3CssJs.PrismJs/js/prism-line-numbers.min.js"></script>
+    <script src="_content/Cameek.W3CssJs.PrismJs.Samples/highlight.js"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+</html>

@@ -60,7 +60,7 @@ set URL_THEME_TWILIGHT=https://cdn.jsdelivr.net/npm/prismjs@%VERSION%/themes/pri
 
 @echo Configuring Target Directories and Files
 @echo ----------------------------------------
-set TARGET_WWW_DIR=../wwwroot
+set TARGET_WWW_DIR=../Cameek.W3CssJs.PrismJs/wwwroot
 set TARGET_JS_DIR=%TARGET_WWW_DIR%/js
 set TARGET_CSS_DIR=%TARGET_WWW_DIR%/css
 

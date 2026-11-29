@@ -7,7 +7,36 @@
 
 This library supports both Blazor WebAssembly and Blazor Server applications.
 
-Bundled upstream version: **PrismJS 1.30.0**, verified on 2026-11-08 as the [latest stable release](https://github.com/PrismJS/prism/releases/latest). The NuGet wrapper has its own version, currently **1.30.6**.
+Bundled upstream version: **PrismJS 1.30.0**, verified on 2026-11-08 as the [latest stable release](https://github.com/PrismJS/prism/releases/latest). The NuGet wrapper has its own version, currently **1.31.0**.
+
+## Run the samples
+
+Open [Cameek.W3CssJs.PrismJs.slnx](Cameek.W3CssJs.PrismJs.slnx) with the .NET 10 SDK.
+The [.NET 8 library](Cameek.W3CssJs.PrismJs/) provides the package assets. Both hosts use the
+[same Razor sample pages](samples/Cameek.W3CssJs.PrismJs.Samples/Pages/). Edit a code snippet, compare syntax themes, and configure line numbers.
+
+| Host | Project directory | Local address |
+| --- | --- | --- |
+| Interactive Blazor Server | [WebServer](samples/Cameek.W3CssJs.PrismJs.Samples.WebServer/) | `http://localhost:5096` |
+| Standalone WebAssembly PWA | [WebAssembly](samples/Cameek.W3CssJs.PrismJs.Samples.WebAssembly/) | `http://localhost:5097` |
+
+In either host directory run `dotnet run --configuration Release`, or `dotnet watch`
+for Hot Reload. Run67’s **Run** and **Run & Watch** favorites run the same commands.
+[Run67 project actions](.run67/README.md)
+
+To try the PWA offline, publish from the repository root:
+
+```sh
+dotnet publish samples/Cameek.W3CssJs.PrismJs.Samples.WebAssembly -c Release -o artifacts/wasm
+```
+
+Serve `artifacts/wasm/wwwroot/` on localhost or HTTPS with an `index.html` fallback.
+Visit once online, wait for service worker activation, then disconnect and reload a
+sample page. The [WebAssembly Dockerfile](samples/Cameek.W3CssJs.PrismJs.Samples.WebAssembly/Dockerfile)
+includes this routing setup. Build either host’s Dockerfile with the repository root as its context.
+
+To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
+from the repository root. Packages are written to `artifacts/nuget/`.
 
 ---
 
@@ -26,13 +55,13 @@ Bundled upstream version: **PrismJS 1.30.0**, verified on 2026-11-08 as the [lat
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.PrismJs --version 1.30.6
+dotnet add package Cameek.W3CssJs.PrismJs --version 1.31.0
 ```
 
 Or reference it in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.PrismJs" Version="1.30.6" />
+<PackageReference Include="Cameek.W3CssJs.PrismJs" Version="1.31.0" />
 ```
 
 ---
@@ -104,7 +133,7 @@ Where the component applies the `language-*` class and triggers JS highlighting 
 
 ## Refreshing the bundled assets
 
-The CSS, JavaScript, and upstream license are checked into `wwwroot` and included in the NuGet package. Consumers do not need a CDN connection.
+The CSS, JavaScript, and upstream license are checked into `Cameek.W3CssJs.PrismJs/wwwroot` and included in the NuGet package. Consumers do not need a CDN connection.
 
 To download the pinned PrismJS 1.30.0 assets again, run:
 
@@ -117,7 +146,7 @@ On Windows, run `.scripts\download-prismjs.bat`. Both scripts use the versioned 
 Build the asset wrapper locally with:
 
 ```bash
-dotnet pack Cameek.W3CssJs.PrismJs.csproj --configuration Release -p:GeneratePackageOnBuild=false
+bash .scripts/pack-library.sh
 ```
 
 ---
@@ -126,7 +155,7 @@ dotnet pack Cameek.W3CssJs.PrismJs.csproj --configuration Release -p:GeneratePac
 
 Licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-PrismJS is also MIT-licensed; its bundled license is [wwwroot/LICENSE-prismjs.txt](wwwroot/LICENSE-prismjs.txt).
+PrismJS is also MIT-licensed; its bundled license is [wwwroot/LICENSE-prismjs.txt](Cameek.W3CssJs.PrismJs/wwwroot/LICENSE-prismjs.txt).
 
 ---
 

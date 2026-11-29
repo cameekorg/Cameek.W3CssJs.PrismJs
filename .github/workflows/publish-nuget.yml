@@ -7,7 +7,7 @@ on:
 
 jobs:
   publish:
-    name: 🚀 Build & publish PrismJs
+    name: 🚀 Build & publish PrismJS
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -32,20 +32,23 @@ jobs:
           fi
 
       - name: ♻️ Restore dependencies
+        working-directory: Cameek.W3CssJs.PrismJs
         run: dotnet restore Cameek.W3CssJs.PrismJs.csproj
 
       - name: 🔨 Build package
+        working-directory: Cameek.W3CssJs.PrismJs
         run: >-
           dotnet build
           --configuration Release
           Cameek.W3CssJs.PrismJs.csproj
 
       - name: 📦 Pack NuGet package
+        working-directory: Cameek.W3CssJs.PrismJs
         run: >-
           dotnet pack
           --configuration Release
           Cameek.W3CssJs.PrismJs.csproj
-          --output ./nuget-packages
+          --output ../nuget-packages
 
       - name: 🔑 Sign in to NuGet.org
         uses: NuGet/login@v1
