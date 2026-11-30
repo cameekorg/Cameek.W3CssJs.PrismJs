@@ -7,7 +7,7 @@
 
 This library supports both Blazor WebAssembly and Blazor Server applications.
 
-Bundled upstream version: **PrismJS 1.30.0**, verified on 2026-11-08 as the [latest stable release](https://github.com/PrismJS/prism/releases/latest). The NuGet wrapper has its own version, currently **1.31.0**.
+Bundled upstream version: **PrismJS 1.30.0**, verified on 2026-11-08 as the [latest stable release](https://github.com/PrismJS/prism/releases/latest). The NuGet wrapper has its own version, currently **1.31.1**.
 
 ## Run the samples
 
@@ -38,6 +38,19 @@ includes this routing setup. Build either host’s Dockerfile with the repositor
 To pack the library with its .NET 8 SDK, run `bash .scripts/pack-library.sh`
 from the repository root. Packages are written to `artifacts/nuget/`.
 
+## Private container images
+
+| Sample host | GHCR image |
+| --- | --- |
+| WebServer | `ghcr.io/cameekorg/cameek-w3cssjs-prismjs-webserver-test` |
+| WebAssembly PWA | `ghcr.io/cameekorg/cameek-w3cssjs-prismjs-webassembly-test` |
+
+Run **Publish private PrismJS test images** from `main` in GitHub Actions for an image-only release.
+Pushing a `vMAJOR.MINOR.PATCH` tag matching the wrapper version triggers both the image and NuGet workflows.
+The image workflow tests each host on Linux x64, then publishes x64 and Arm64 images tagged with the
+wrapper version and `sha-<full Git commit>`. Both hosts listen on port `8080`.
+Sign in to GHCR with package read access to pull them. [Image workflow](.github/workflows/publish-test-images.yml)
+
 ---
 
 ## ✨ Features
@@ -55,13 +68,13 @@ from the repository root. Packages are written to `artifacts/nuget/`.
 Install from NuGet:
 
 ```bash
-dotnet add package Cameek.W3CssJs.PrismJs --version 1.31.0
+dotnet add package Cameek.W3CssJs.PrismJs --version 1.31.1
 ```
 
 Or reference it in your `.csproj`:
 
 ```xml
-<PackageReference Include="Cameek.W3CssJs.PrismJs" Version="1.31.0" />
+<PackageReference Include="Cameek.W3CssJs.PrismJs" Version="1.31.1" />
 ```
 
 ---
